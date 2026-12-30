@@ -58,6 +58,24 @@
 #endif
 
 
+/* big endian control words, see conf.bb_endian */
+
+#define getbit_be16(bb, src, ilen) \
+    (bb*=2,bb&0xffff ? (bb>>16)&1 : (ilen+=2,((bb=(src[ilen-2]*256u+src[ilen-1])*2+1)>>16)&1))
+
+
+#if 1 && (ACC_ENDIAN_BIG_ENDIAN) && defined(UA_GET4)
+#define getbit_be32(bb, bc, src, ilen) \
+    (bc > 0 ? ((bb>>--bc)&1) : (bc=31,\
+    bb=UA_GET4((src)+ilen),ilen+=4,(bb>>31)&1))
+#else
+#define getbit_be32(bb, bc, src, ilen) \
+    (bc > 0 ? ((bb>>--bc)&1) : (bc=31,\
+    bb=src[ilen]*UCL_UINT32_C(0x1000000)+src[ilen+1]*UCL_UINT32_C(0x10000)+src[ilen+2]*UCL_UINT32_C(0x100)+src[ilen+3],\
+    ilen+=4,(bb>>31)&1))
+#endif
+
+
 /*
 vi:ts=4:et
 */

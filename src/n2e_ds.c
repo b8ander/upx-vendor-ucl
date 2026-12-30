@@ -30,6 +30,8 @@
 #define ucl_nrv2e_decompress_8      ucl_nrv2e_decompress_safe_8
 #define ucl_nrv2e_decompress_le16   ucl_nrv2e_decompress_safe_le16
 #define ucl_nrv2e_decompress_le32   ucl_nrv2e_decompress_safe_le32
+#define ucl_nrv2e_decompress_be16   ucl_nrv2e_decompress_safe_be16
+#define ucl_nrv2e_decompress_be32   ucl_nrv2e_decompress_safe_be32
 #include "n2e_d.c"
 #undef SAFE
 

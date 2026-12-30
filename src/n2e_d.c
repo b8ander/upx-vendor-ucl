@@ -177,6 +177,29 @@ ucl_nrv2e_decompress_le32       ( const ucl_bytep src, ucl_uint  src_len,
 }
 
 
+UCL_PUBLIC(int)
+ucl_nrv2e_decompress_be16       ( const ucl_bytep src, ucl_uint  src_len,
+                                        ucl_bytep dst, ucl_uintp dst_len,
+                                        ucl_voidp wrkmem )
+{
+#define getbit(bb)      getbit_be16(bb,src,ilen)
+#include "n2e_d.c"
+#undef getbit
+}
+
+
+UCL_PUBLIC(int)
+ucl_nrv2e_decompress_be32       ( const ucl_bytep src, ucl_uint  src_len,
+                                        ucl_bytep dst, ucl_uintp dst_len,
+                                        ucl_voidp wrkmem )
+{
+    unsigned bc = 0;
+#define getbit(bb)      getbit_be32(bb,bc,src,ilen)
+#include "n2e_d.c"
+#undef getbit
+}
+
+
 #endif /* !getbit */
 
 

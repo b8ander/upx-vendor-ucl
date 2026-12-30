@@ -73,6 +73,29 @@ ucl_nrv2d_test_overlap_le32     ( const ucl_bytep src, ucl_uint src_off,
 }
 
 
+UCL_PUBLIC(int)
+ucl_nrv2d_test_overlap_be16     ( const ucl_bytep src, ucl_uint src_off,
+                                        ucl_uint  src_len, ucl_uintp dst_len,
+                                        ucl_voidp wrkmem )
+{
+#define getbit(bb)      getbit_be16(bb,src,ilen)
+#include "n2d_d.c"
+#undef getbit
+}
+
+
+UCL_PUBLIC(int)
+ucl_nrv2d_test_overlap_be32     ( const ucl_bytep src, ucl_uint src_off,
+                                        ucl_uint  src_len, ucl_uintp dst_len,
+                                        ucl_voidp wrkmem )
+{
+    unsigned bc = 0;
+#define getbit(bb)      getbit_be32(bb,bc,src,ilen)
+#include "n2d_d.c"
+#undef getbit
+}
+
+
 /*
 vi:ts=4:et
 */

@@ -214,7 +214,7 @@ static int bbConfig(UCL_COMPRESS_T *c, int endian, int bitsize)
 {
     if (endian != -1)
     {
-        if (endian != 0)
+        if (endian != 0 && endian != 1)
             return UCL_E_ERROR;
         c->bb_c_endian = endian;
     }
@@ -236,15 +236,17 @@ static void bbWriteBits(UCL_COMPRESS_T *c)
 {
     ucl_bytep p = c->bb_p;
     ucl_uint32 b = c->bb_b;
+    /* big endian: the same bytes in reverse order */
+    const unsigned x = c->bb_c_endian ? c->bb_c_s8 - 1 : 0;
 
-    p[0] = UCL_BYTE(b >>  0);
+    p[0 ^ x] = UCL_BYTE(b >>  0);
     if (c->bb_c_s >= 16)
     {
-        p[1] = UCL_BYTE(b >>  8);
+        p[1 ^ x] = UCL_BYTE(b >>  8);
         if (c->bb_c_s == 32)
         {
-            p[2] = UCL_BYTE(b >> 16);
-            p[3] = UCL_BYTE(b >> 24);
+            p[2 ^ x] = UCL_BYTE(b >> 16);
+            p[3 ^ x] = UCL_BYTE(b >> 24);
         }
     }
 }
